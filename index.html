@@ -80,6 +80,14 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
       Tu navegador no puede reproducir este video.
     </video>
   </section>
+
+  <section class="countdown-video" id="midnightVideoBox" aria-label="Video especial de medianoche" style="display:none">
+    <h2>💗 Como dijo Romeo Santos: «Yo solo quiero darte un beso» 💗</h2>
+    <video id="midnightVideo" controls autoplay muted playsinline preload="auto">
+      <source src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--yo%20solo%20quiero%20darte%20un%20beso%F0%9F%98%8D%E2%9C%A8%23musi%20%23dedicarvideos%E2%99%A1%20%23music%20%23Amor%20%23%F0%9F%A4%8D%20-2360166.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video.
+    </video>
+  </section>
   <section class="panel">
     <h2>Un mensajito para ti 🌷</h2>
     <div class="letter">
@@ -123,6 +131,9 @@ function tick(){
   document.getElementById('newYearVideo').play().catch(()=>{});
  }
  if(diff<=0){
+  const midnightBox=document.getElementById('midnightVideoBox');
+  midnightBox.style.display='block';
+  document.getElementById('midnightVideo').play().catch(()=>{});
   countdownFinished=true;
   document.querySelector('.panel').style.display='block';
   document.getElementById('specialLinks').style.display='block';
