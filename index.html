@@ -59,7 +59,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
  .countdown-video h2{margin:0 0 10px;color:#8b315f;font:bold 1.25rem Arial,sans-serif;}
  .countdown-video video{display:block;width:100%;max-height:340px;border-radius:14px;background:#170d20;}
 
- .midnight-audio{display:none;max-width:560px;margin:18px auto;padding:14px;border:3px solid #ffafd2;border-radius:22px;background:linear-gradient(135deg,#ffe0ef,#f7b9d8);box-shadow:0 0 22px #ff83bd66;text-align:center;}
+ .midnight-audio{display:block;max-width:560px;margin:18px auto;padding:14px;border:3px solid #ffafd2;border-radius:22px;background:linear-gradient(135deg,#ffe0ef,#f7b9d8);box-shadow:0 0 22px #ff83bd66;text-align:center;}
  .midnight-audio h2{margin:0 0 12px;color:#8b315f;font:bold 1.15rem Arial,sans-serif;}
  .midnight-audio button{border:0;border-radius:999px;padding:11px 22px;background:#e879ad;color:white;font-weight:700;font-size:1rem;cursor:pointer;}
   .midnight-audio audio{display:block;width:100%;margin-top:12px;}
@@ -97,7 +97,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
   <section class="midnight-audio" id="midnightAudioBox" aria-label="Música especial de Año Nuevo">
     <h2>🎵 Una canción para este momento 💗</h2>
     <button type="button" id="playMidnightAudio">▶ Reproducir música</button>
-    <p id="audioStatus" role="status" style="margin:10px 0 0;color:#8b315f;font:13px Arial,sans-serif">El reproductor estará disponible cuando llegue la medianoche.</p>
+    <p id="audioStatus" role="status" style="margin:10px 0 0;color:#8b315f;font:13px Arial,sans-serif">Puedes escuchar la canción desde ahora, sin esperar a medianoche.</p>
     <audio id="midnightAudio" controls preload="metadata"><source src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--Lullaby%20Remix%20Feat.%20Paradise%2C%20Jay%20Park%20%26%20LOUIS%20of%20LNGSHOT%20(OFFICIAL%20AUDIO).m4a" type="audio/mp4">Tu navegador no puede reproducir este audio.</audio>
   </section>
   <section class="panel">
@@ -147,7 +147,7 @@ function tick(){
   midnightBox.style.display='block';
   document.getElementById('midnightVideo').play().catch(()=>{});
   document.getElementById('midnightAudioBox').style.display='block';
-  document.getElementById('audioStatus').textContent='Pulsa Reproducir para escuchar la canción. También puedes usar los controles para pausar o avanzar.';
+  document.getElementById('audioStatus').textContent='La canción ya estaba disponible. ¡Feliz Año Nuevo! 💗';
   countdownFinished=true;
   document.querySelector('.panel').style.display='block';
   document.getElementById('specialLinks').style.display='block';
