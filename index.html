@@ -128,7 +128,7 @@ function startNewYearShow(){
  function makeWords(){
   const off=document.createElement('canvas'),o=off.getContext('2d');
   off.width=w;off.height=h;
-  const lines=w<520?['Feliz Año','Nuevo,','mi amor']:['Feliz Año Nuevo,','mi amor'];
+  const lines=w<520?['¡Feliz Año','Nuevo,','amor!']:['¡Feliz Año Nuevo,','amor!'];
   const fontSize=Math.min(w/(w<520?7.5:14),h/(lines.length===3?7:5),66);
   o.textAlign='center';o.textBaseline='middle';o.font='bold '+fontSize+'px cursive';
   lines.forEach((line,i)=>o.fillText(line,w/2,h*.43+(i-(lines.length-1)/2)*fontSize*1.2));
@@ -136,7 +136,8 @@ function startNewYearShow(){
   const step=w<520?5:6;
   for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
    if(data[(y*w+x)*4+3]>120){
-    letters.push({x,y, sx:Math.random()*w,sy:h+Math.random()*h, color:Math.random()>.5?'#ff83bd':'#75caff', size:Math.random()*1.5+1, progress:0});
+    const palette=['#ff83bd','#75caff','#b99aff','#ffd77a','#9be7c8','#ffffff'];
+    letters.push({x,y, sx:Math.random()*w,sy:h+Math.random()*h, color:palette[Math.floor(Math.random()*palette.length)], size:Math.random()*2+1.2, progress:0});
    }
   }
  }
