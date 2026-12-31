@@ -39,7 +39,8 @@ h1 span{display:block;color:var(--gold);font-size:.52em;margin-top:14px}
 .link-btn.lilac{background:linear-gradient(120deg,#7851b8,#c6a5ff);color:#211039}
 .link-btn.blue{background:linear-gradient(120deg,#2877a8,#8edcff);color:#09263b}
 .link-btn.mint{background:linear-gradient(120deg,#287e70,#9ce7c8);color:#0b332b}
-\nbutton{display:inline-block;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
+
+button{display:inline-block;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
 #surprise{display:none;margin-top:22px;color:#ffe3f0;font-size:1.15rem;line-height:1.7}
 footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 .spark{position:fixed;top:-20px;z-index:3;pointer-events:none;animation:fall linear forwards}
@@ -88,12 +89,14 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 <script>
 const target = new Date(2027,0,1,0,0,0);
 let celebrationStarted = false;
+let countdownFinished = false;
 function tick(){
  const diff=Math.max(0,target-Date.now());
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
- if(diff===0){
-  document.querySelector('.panel').style.display='block';\n  document.getElementById('specialLinks').style.display='block';
+ if(diff<=0){
+  document.querySelector('.panel').style.display='block';
+  document.getElementById('specialLinks').style.display='block';
   document.getElementById('reveal').disabled=false;
   document.getElementById('reveal').textContent='Abre tu sorpresa ✨';
   document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>';
