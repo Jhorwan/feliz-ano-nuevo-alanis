@@ -135,8 +135,7 @@ function startNewYearShow(){
 }
 tick();setInterval(tick,1000);
 document.getElementById('reveal').addEventListener('click',()=>{
- document.getElementById('surprise').style.display='block';
- for(let i=0;i<45;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✨','❀'][Math.floor(Math.random()*4)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*3)+'s';s.style.fontSize=(12+Math.random()*20)+'px';s.style.color=Math.random()>.5?'#ffd77a':'#ff9bc9';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}
+ window.open('feliz-ano-nuevo.html','_blank','noopener');
 });
 </script>
 </body>
