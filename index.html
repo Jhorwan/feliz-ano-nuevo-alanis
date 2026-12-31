@@ -63,11 +63,73 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 </main>
 <script>
 const target = new Date(2027,0,1,0,0,0);
+let celebrationStarted = false;
 function tick(){
  const diff=Math.max(0,target-Date.now());
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
- if(diff===0){document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>'}
+ if(diff===0){
+  document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>';
+  if(!celebrationStarted){celebrationStarted=true;startNewYearShow();}
+ }
+}
+function startNewYearShow(){
+ const canvas=document.createElement('canvas');
+ canvas.id='newYearSky';
+ Object.assign(canvas.style,{position:'fixed',inset:'0',width:'100%',height:'100%',zIndex:'20',pointerEvents:'none'});
+ document.body.appendChild(canvas);
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1, fireworks=[], letters=[], frame=0;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  makeWords();
+ }
+ function makeWords(){
+  const off=document.createElement('canvas'),o=off.getContext('2d');
+  off.width=w;off.height=h;
+  const lines=w<520?['Feliz Año','Nuevo,','mi amor']:['Feliz Año Nuevo,','mi amor'];
+  const fontSize=Math.min(w/(w<520?7.5:14),h/(lines.length===3?7:5),66);
+  o.textAlign='center';o.textBaseline='middle';o.font='bold '+fontSize+'px cursive';
+  lines.forEach((line,i)=>o.fillText(line,w/2,h*.43+(i-(lines.length-1)/2)*fontSize*1.2));
+  const data=o.getImageData(0,0,w,h).data;letters=[];
+  const step=w<520?5:6;
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
+   if(data[(y*w+x)*4+3]>120){
+    letters.push({x,y, sx:Math.random()*w,sy:h+Math.random()*h, color:Math.random()>.5?'#ff83bd':'#75caff', size:Math.random()*1.5+1, progress:0});
+   }
+  }
+ }
+ function burst(x,y){
+  const colors=['#ff72bd','#ffb6df','#70c9ff','#8b8aff','#ffd77a'];
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<75;i++){
+   const a=Math.random()*Math.PI*2, speed=1.2+Math.random()*4.2;
+   fireworks.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*35,max:90,color,size:1.5+Math.random()*2.5});
+  }
+ }
+ function loop(){
+  frame++;
+  ctx.fillStyle='rgba(13,7,25,.20)';ctx.fillRect(0,0,w,h);
+  if(frame%38===0)burst(Math.random()*w,w<520?h*.12+Math.random()*h*.25:h*.12+Math.random()*h*.35);
+  if(frame%95===0)burst(w*.15+Math.random()*w*.7,h*.2+Math.random()*h*.3);
+  fireworks=fireworks.filter(p=>p.life>0);
+  fireworks.forEach(p=>{
+   p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.vy*=.985;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  });
+  letters.forEach(p=>{
+   p.progress=Math.min(1,p.progress+.018);
+   const t=1-Math.pow(1-p.progress,3),x=p.sx+(p.x-p.sx)*t,y=p.sy+(p.y-p.sy)*t;
+   ctx.globalAlpha=.55+.45*Math.sin(frame*.06+p.x*.03);
+   ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;
+   ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+  });
+  ctx.shadowBlur=0;ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+ }
+ resize();window.addEventListener('resize',resize);burst(w*.25,h*.28);burst(w*.75,h*.25);loop();
 }
 tick();setInterval(tick,1000);
 document.getElementById('reveal').addEventListener('click',()=>{
