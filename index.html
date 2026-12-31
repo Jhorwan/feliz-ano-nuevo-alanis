@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b25">
+<title>Feliz Año Nuevo, Alanís 💗</title>
+<style>
+:root{--pink:#ff83bd;--gold:#ffd77a;--ink:#160b25}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#56234f 0%,#26102f 48%,#10091d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffd77a 1px,transparent 1px);background-size:53px 53px,91px 91px;background-position:0 0,25px 30px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.85}}
+main{position:relative;width:min(900px,92%);margin:auto;padding:48px 0 70px;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:12px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(2.7rem,8vw,5.8rem);line-height:1.02;margin:18px 0;color:#ffe5f1;text-shadow:0 0 20px #ff6eae88,0 0 48px #ff6eae55}
+h1 span{display:block;color:var(--gold);font-size:.52em;margin-top:14px}
+.sub{font:16px/1.7 Arial,sans-serif;color:#f6ddea;max-width:620px;margin:22px auto}
+.heart{font-size:64px;display:inline-block;filter:drop-shadow(0 0 18px #ff6eae);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.panel{margin:32px auto;padding:26px 24px;max-width:680px;border:1px solid #ffd77a66;border-radius:25px;background:#ffffff0b;box-shadow:0 0 45px #ff83bd18;backdrop-filter:blur(8px)}
+.panel h2{color:var(--gold);font-size:1.7rem;margin:0 0 14px}
+.letter{font-size:1.12rem;line-height:1.9;color:#fff0f7;text-align:left}
+.letter p{margin:0 0 14px}
+.signature{text-align:right;color:var(--gold);font-style:italic}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+.unit{min-width:76px;padding:14px 10px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff24}
+.unit strong{display:block;font: bold 1.8rem Arial,sans-serif;color:var(--gold)}
+.unit small{font:10px Arial,sans-serif;letter-spacing:.12em;color:#f8d9e9}
+button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}
+#surprise{display:none;margin-top:22px;color:#ffe3f0;font-size:1.15rem;line-height:1.7}
+footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
+.spark{position:fixed;top:-20px;z-index:3;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:480px){main{padding-top:35px}.panel{padding:22px 18px}.letter{text-align:center}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Una nueva vuelta al sol ✨</div>
+  <h1>Feliz Año Nuevo<span>Alanís 💗</span></h1>
+  <div class="heart">♡</div>
+  <p class="sub">Que este nuevo año llegue cargado de momentos bonitos, tranquilidad, sonrisas y sueños que poco a poco se hagan realidad.</p>
+  <div class="countdown" aria-label="Cuenta regresiva para el Año Nuevo">
+    <div class="unit"><strong id="days">00</strong><small>DÍAS</small></div>
+    <div class="unit"><strong id="hours">00</strong><small>HORAS</small></div>
+    <div class="unit"><strong id="minutes">00</strong><small>MINUTOS</small></div>
+    <div class="unit"><strong id="seconds">00</strong><small>SEGUNDOS</small></div>
+  </div>
+  <section class="panel">
+    <h2>Un mensajito para ti 🌷</h2>
+    <div class="letter">
+      <p>Mi Alanís,</p>
+      <p>Antes de que comience este nuevo año, quiero desearte lo más bonito de la vida. Gracias por los momentos que hemos compartido, por cada sonrisa y por todas esas pequeñas cosas que hacen especial tenerte en mi vida.</p>
+      <p>Deseo que este año te traiga mucha felicidad, salud, paz y oportunidades para cumplir tus sueños. Quiero que sigamos creando recuerdos, aprendiendo juntos y disfrutando cada momento, sin importar lo que venga.</p>
+      <p>Que nunca te falten razones para sonreír y que este nuevo comienzo nos regale muchísimos momentos bonitos.</p>
+      <p class="signature">Con muchísimo cariño,<br>Jhorwan ❤️</p>
+    </div>
+  </section>
+  <button id="reveal" type="button">Abre tu sorpresa ✨</button>
+  <div id="surprise">🎆 ¡Feliz 2027, Alanís! 🎆<br>Que este año sea el comienzo de muchas historias bonitas. Te quiero muchísimo. 💗</div>
+  <footer>Hecho con cariño por Jhorwan · 2027</footer>
+</main>
+<script>
+const target = new Date(2027,0,1,0,0,0);
+function tick(){
+ const diff=Math.max(0,target-Date.now());
+ const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+ if(diff===0){document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>'}
+}
+tick();setInterval(tick,1000);
+document.getElementById('reveal').addEventListener('click',()=>{
+ document.getElementById('surprise').style.display='block';
+ for(let i=0;i<45;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✨','❀'][Math.floor(Math.random()*4)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*3)+'s';s.style.fontSize=(12+Math.random()*20)+'px';s.style.color=Math.random()>.5?'#ffd77a':'#ff9bc9';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}
+});
+</script>
+</body>
+</html>
