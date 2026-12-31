@@ -27,7 +27,7 @@ h1 span{display:block;color:var(--gold);font-size:.52em;margin-top:14px}
 .unit{min-width:76px;padding:14px 10px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff24}
 .unit strong{display:block;font: bold 1.8rem Arial,sans-serif;color:var(--gold)}
 .unit small{font:10px Arial,sans-serif;letter-spacing:.12em;color:#f8d9e9}
-button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}
+button{display:none;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}
 #surprise{display:none;margin-top:22px;color:#ffe3f0;font-size:1.15rem;line-height:1.7}
 footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 .spark{position:fixed;top:-20px;z-index:3;pointer-events:none;animation:fall linear forwards}
@@ -69,6 +69,7 @@ function tick(){
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
  if(diff===0){
+  document.getElementById('reveal').style.display='inline-block';
   document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>';
   if(!celebrationStarted){celebrationStarted=true;startNewYearShow();}
  }
