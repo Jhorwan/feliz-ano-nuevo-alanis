@@ -27,7 +27,19 @@ h1 span{display:block;color:var(--gold);font-size:.52em;margin-top:14px}
 .unit{min-width:76px;padding:14px 10px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff24}
 .unit strong{display:block;font: bold 1.8rem Arial,sans-serif;color:var(--gold)}
 .unit small{font:10px Arial,sans-serif;letter-spacing:.12em;color:#f8d9e9}
-button{display:inline-block;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
+
+.links{margin:38px auto 0;max-width:680px}
+.links h2{color:#ffe5f1;font-size:1.65rem;margin:0 0 10px}
+.links p{font:14px/1.6 Arial,sans-serif;color:#f6ddea;margin:0 0 20px}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.link-btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:15px 18px;border-radius:16px;text-decoration:none;font:bold 14px Arial,sans-serif;letter-spacing:.02em;color:#fff;border:1px solid #ffffff35;box-shadow:0 8px 24px #0003;transition:transform .2s,filter .2s}
+.link-btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.link-btn.rose{background:linear-gradient(120deg,#d94b91,#ff9bc8);color:#3a1029}
+.link-btn.gold{background:linear-gradient(120deg,#b77b25,#ffe09a);color:#38220a}
+.link-btn.lilac{background:linear-gradient(120deg,#7851b8,#c6a5ff);color:#211039}
+.link-btn.blue{background:linear-gradient(120deg,#2877a8,#8edcff);color:#09263b}
+.link-btn.mint{background:linear-gradient(120deg,#287e70,#9ce7c8);color:#0b332b}
+\nbutton{display:inline-block;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#ff83bd,#ffd77a);color:#35142c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #ff83bd40}button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
 #surprise{display:none;margin-top:22px;color:#ffe3f0;font-size:1.15rem;line-height:1.7}
 footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 .spark{position:fixed;top:-20px;z-index:3;pointer-events:none;animation:fall linear forwards}
@@ -59,6 +71,18 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
   </section>
   <button id="reveal" type="button" disabled>Abre tu sorpresa ✨ (disponible a medianoche)</button>
   <div id="surprise">🎆 ¡Feliz 2027, Alanís! 🎆<br>Que este año sea el comienzo de muchas historias bonitas. Te quiero muchísimo. 💗</div>
+
+  <section class="links" aria-label="Enlaces especiales">
+    <h2>Pequeños rincones para ti 💌</h2>
+    <p>Elige uno y descubre cada detalle que preparé con cariño.</p>
+    <div class="link-grid">
+      <a class="link-btn rose" href="https://3bmaz3rwhfd.dedicacodes.com/" target="_blank" rel="noopener">🌹 Nuestro rincón especial</a>
+      <a class="link-btn gold" href="https://cdn.dedicacodes.com/t/feliz-ano-nuevo-amor/1.0.0/index.html" target="_blank" rel="noopener">✨ Deseos para este año</a>
+      <a class="link-btn lilac" href="https://cdn.dedicacodes.com/t/carta-de-anio-nuevo/1.0.0/index.html" target="_blank" rel="noopener">💌 Una carta para ti</a>
+      <a class="link-btn blue" href="https://5xhkmysrvj5.dedicacodes.com/" target="_blank" rel="noopener">🦋 Un recuerdo bonito</a>
+      <a class="link-btn mint" href="https://e5e3nuv3ce2.dedicacodes.com/" target="_blank" rel="noopener">💗 Solo para ti</a>
+    </div>
+  </section>
   <footer>Con mucho amor, tu esposo ❤️</footer>
 </main>
 <script>
@@ -136,7 +160,7 @@ function startNewYearShow(){
 }
 tick();setInterval(tick,1000);
 document.getElementById('reveal').addEventListener('click',()=>{
- window.open('https://jhorwan.github.io/feliz-ano-nuevo-alanis/feliz-ano-nuevo.html','_blank','noopener');
+ document.getElementById('surprise').style.display='block';
 });
 </script>
 </body>
