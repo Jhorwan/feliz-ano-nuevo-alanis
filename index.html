@@ -72,7 +72,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
   <button id="reveal" type="button" disabled>Abre tu sorpresa ✨ (disponible a medianoche)</button>
   <div id="surprise">🎆 ¡Feliz 2027, Alanís! 🎆<br>Que este año sea el comienzo de muchas historias bonitas. Te quiero muchísimo. 💗</div>
 
-  <section class="links" aria-label="Enlaces especiales">
+  <section class="links" id="specialLinks" aria-label="Enlaces especiales" style="display:none">
     <h2>Pequeños rincones para ti 💌</h2>
     <p>Elige uno y descubre cada detalle que preparé con cariño.</p>
     <div class="link-grid">
@@ -93,7 +93,7 @@ function tick(){
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
  if(diff===0){
-  document.querySelector('.panel').style.display='block';
+  document.querySelector('.panel').style.display='block';\n  document.getElementById('specialLinks').style.display='block';
   document.getElementById('reveal').disabled=false;
   document.getElementById('reveal').textContent='Abre tu sorpresa ✨';
   document.querySelector('.countdown').innerHTML='<div class="eyebrow">¡Ya llegó el 2027! 🎉</div>';
