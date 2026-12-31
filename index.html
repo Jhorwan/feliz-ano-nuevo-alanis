@@ -91,10 +91,12 @@ const target = new Date(2027,0,1,0,0,0);
 let celebrationStarted = false;
 let countdownFinished = false;
 function tick(){
+ if(countdownFinished)return;
  const diff=Math.max(0,target-Date.now());
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
  if(diff<=0){
+  countdownFinished=true;
   document.querySelector('.panel').style.display='block';
   document.getElementById('specialLinks').style.display='block';
   document.getElementById('reveal').disabled=false;
