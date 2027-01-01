@@ -244,7 +244,7 @@ function startNewYearShow(){
  }
  function loop(){
   frame++;
-  ctx.fillStyle='rgba(13,7,25,.20)';ctx.fillRect(0,0,w,h);
+  ctx.clearRect(0,0,w,h);
   if(frame%38===0)burst(Math.random()*w,w<520?h*.12+Math.random()*h*.25:h*.12+Math.random()*h*.35);
   if(frame%95===0)burst(w*.15+Math.random()*w*.7,h*.2+Math.random()*h*.3);
   fireworks=fireworks.filter(p=>p.life>0);
