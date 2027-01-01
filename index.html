@@ -182,7 +182,7 @@ function tick(){
  const diff=Math.max(0,target-Date.now());
  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
- if(diff<=3000 && !videoShown){
+ if(diff>0 && diff<=3000 && !videoShown){
   videoShown=true;
   const videoBox=document.getElementById('countdownVideo');
   videoBox.style.display='block';
