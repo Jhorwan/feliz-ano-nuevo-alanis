@@ -18,7 +18,7 @@ h1 span{display:block;color:var(--gold);font-size:.52em;margin-top:14px}
 .sub{font:16px/1.7 Arial,sans-serif;color:#f6ddea;max-width:620px;margin:22px auto}
 .heart{font-size:64px;display:inline-block;filter:drop-shadow(0 0 18px #ff6eae);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{transform:scale(1.13)}}
-.panel{display:none;margin:32px auto;padding:26px 24px;max-width:680px;border:1px solid #ffd77a66;border-radius:25px;background:#ffffff0b;box-shadow:0 0 45px #ff83bd18;backdrop-filter:blur(8px)}
+.panel{display:block;margin:32px auto;padding:26px 24px;max-width:680px;border:1px solid #ffd77a66;border-radius:25px;background:#ffffff0b;box-shadow:0 0 45px #ff83bd18;backdrop-filter:blur(8px)}
 .panel h2{color:var(--gold);font-size:1.7rem;margin:0 0 14px}
 .letter{font-size:1.12rem;line-height:1.9;color:#fff0f7;text-align:left}
 .letter p{margin:0 0 14px}
@@ -73,7 +73,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 .song-video .song-note{font:13px/1.6 Arial,sans-serif;color:#80506b;margin:14px 4px 2px}
 
 
-.reina-video{display:none;max-width:640px;margin:30px auto;padding:5px;border-radius:30px;background:linear-gradient(135deg,#f7d78a,#e88ab6 42%,#9b78c9 75%,#f7d78a);box-shadow:0 0 30px #e88ab688,0 16px 42px #0006}
+.reina-video{display:block;max-width:640px;margin:30px auto;padding:5px;border-radius:30px;background:linear-gradient(135deg,#f7d78a,#e88ab6 42%,#9b78c9 75%,#f7d78a);box-shadow:0 0 30px #e88ab688,0 16px 42px #0006}
 .reina-video-inner{padding:22px 18px 18px;border:1px solid #ffffff99;border-radius:25px;background:radial-gradient(circle at top,#fff1d9,#f9dce9 55%,#e9def9);color:#542747}
 .reina-video .reina-kicker{margin:0 0 8px;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#93627b}
 .reina-video h2{margin:0;color:#783d68;font-size:clamp(1.55rem,5vw,2.2rem);text-shadow:0 2px 0 #fff}
@@ -89,12 +89,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
   <h1>Feliz Año Nuevo<span>Alanís 💗</span></h1>
   <div class="heart">♡</div>
   <p class="sub">Que este nuevo año llegue cargado de momentos bonitos, tranquilidad, sonrisas y sueños que poco a poco se hagan realidad.</p>
-  <div class="countdown" aria-label="Cuenta regresiva para el Año Nuevo">
-    <div class="unit"><strong id="days">00</strong><small>DÍAS</small></div>
-    <div class="unit"><strong id="hours">00</strong><small>HORAS</small></div>
-    <div class="unit"><strong id="minutes">00</strong><small>MINUTOS</small></div>
-    <div class="unit"><strong id="seconds">00</strong><small>SEGUNDOS</small></div>
-  </div>
+  <div class="countdown" aria-label="Año Nuevo"><div class="eyebrow">¡Ya llegó el 2027! 🎉</div></div>
 
   <section class="countdown-video" id="countdownVideo" aria-label="Video especial para Alanís">
     <h2>💗 Míralo, amor 💗</h2>
@@ -104,7 +99,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
     </video>
   </section>
 
-  <section class="countdown-video" id="midnightVideoBox" aria-label="Video especial de medianoche" style="display:none">
+  <section class="countdown-video" id="midnightVideoBox" aria-label="Video especial de medianoche">
     <h2>💗 Como dijo Romeo Santos: «Yo solo quiero darte un beso» 💗</h2>
     <video id="midnightVideo" controls autoplay muted playsinline preload="auto">
       <source src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--yo%20solo%20quiero%20darte%20un%20beso%F0%9F%98%8D%E2%9C%A8%23musi%20%23dedicarvideos%E2%99%A1%20%23music%20%23Amor%20%23%F0%9F%A4%8D%20-2360166.mp4" type="video/mp4">
@@ -115,7 +110,7 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
   <section class="midnight-audio" id="midnightAudioBox" aria-label="Música especial de Año Nuevo">
     <h2>🎵 Una canción para este momento 💗</h2>
     <button type="button" id="playMidnightAudio">▶ Reproducir música</button>
-    <p id="audioStatus" role="status" style="margin:10px 0 0;color:#8b315f;font:13px Arial,sans-serif">Puedes escuchar la canción desde ahora, sin esperar a medianoche.</p>
+    <p id="audioStatus" role="status" style="margin:10px 0 0;color:#8b315f;font:13px Arial,sans-serif">La canción ya estaba disponible. ¡Feliz Año Nuevo! 💗</p>
     <audio id="midnightAudio" controls preload="auto" src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--Lullaby%20Remix%20Feat.%20Paradise%2C%20Jay%20Park%20%26%20LOUIS%20of%20LNGSHOT%20(OFFICIAL%20AUDIO).m4a">Tu navegador no puede reproducir este audio.</audio>
   </section>
 
@@ -156,10 +151,10 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
       <p class="signature">Con muchísimo cariño,<br>Jhorwan ❤️</p>
     </div>
   </section>
-  <button id="reveal" type="button" disabled>Abre tu sorpresa ✨ (disponible a medianoche)</button>
-  <div id="surprise">🎆 ¡Feliz 2027, Alanís! 🎆<br>Que este año sea el comienzo de muchas historias bonitas. Te quiero muchísimo. 💗</div>
+  <button id="reveal" type="button">Abre tu sorpresa ✨</button>
+  <div id="surprise" style="display:block">🎆 ¡Feliz 2027, Alanís! 🎆<br>Que este año sea el comienzo de muchas historias bonitas. Te quiero muchísimo. 💗</div>
 
-  <section class="links" id="specialLinks" aria-label="Enlaces especiales" style="display:none">
+  <section class="links" id="specialLinks" aria-label="Enlaces especiales">
     <h2>Pequeños rincones para ti 💌</h2>
     <p>Elige uno y descubre cada detalle que preparé con cariño.</p>
     <div class="link-grid">
