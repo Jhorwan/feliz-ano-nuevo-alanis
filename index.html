@@ -63,6 +63,15 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
  .midnight-audio h2{margin:0 0 12px;color:#8b315f;font:bold 1.15rem Arial,sans-serif;}
  .midnight-audio button{border:0;border-radius:999px;padding:11px 22px;background:#e879ad;color:white;font-weight:700;font-size:1rem;cursor:pointer;}
   .midnight-audio audio{display:block;width:100%;margin-top:12px;}
+
+.song-video{max-width:620px;margin:28px auto;padding:4px;border-radius:28px;background:linear-gradient(135deg,#ffe6a8,#ff8fbe,#c6a5ff,#ffe6a8);box-shadow:0 0 28px #ff83bd66,0 14px 38px #0005;position:relative}
+.song-video-inner{padding:22px 18px 18px;border:1px solid #ffffff88;border-radius:24px;background:linear-gradient(145deg,#fff1f7,#f9d6e8 55%,#eee1ff);color:#64284b}
+.song-video .song-kicker{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9c5278;margin:0 0 8px}
+.song-video h2{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.15;margin:0 0 10px;color:#8d3568;text-shadow:0 2px 0 #fff}
+.song-video .song-quote{font-family:'Brush Script MT','Segoe Script',cursive;font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;color:#bd4e87;margin:10px 0 18px;text-shadow:0 2px 8px #fff}
+.song-video video{display:block;width:100%;max-height:390px;object-fit:contain;border:3px solid #fff;border-radius:18px;background:#160b25;box-shadow:0 8px 22px #7d3b6240}
+.song-video .song-note{font:13px/1.6 Arial,sans-serif;color:#80506b;margin:14px 4px 2px}
+
 </style>
 </head>
 <body>
@@ -100,6 +109,20 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
     <p id="audioStatus" role="status" style="margin:10px 0 0;color:#8b315f;font:13px Arial,sans-serif">Puedes escuchar la canción desde ahora, sin esperar a medianoche.</p>
     <audio id="midnightAudio" controls preload="auto" src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--Lullaby%20Remix%20Feat.%20Paradise%2C%20Jay%20Park%20%26%20LOUIS%20of%20LNGSHOT%20(OFFICIAL%20AUDIO).m4a">Tu navegador no puede reproducir este audio.</audio>
   </section>
+
+  <section class="song-video" aria-label="Video y canción especial para Alanís">
+    <div class="song-video-inner">
+      <p class="song-kicker">Una canción para ti ♡</p>
+      <h2>Hay canciones que dicen lo que sentimos...</h2>
+      <p class="song-quote">Tú eres lo que yo... 💗</p>
+      <video controls playsinline preload="metadata">
+        <source src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--Esta%20cancio%CC%81n%20definitivamente%20le%20pertenece%20a%20e%CC%81l...%20te%20amo%20mon%20amour%2C%20tu%CC%81%20y%20yo%20hasta%20la%20eternidad.%E2%99%A1%20%20%23fyp%E3%82%B7%E3%82%99%20%23paradedicar%F0%9F%99%88%E2%9D%A4%EF%B8%8F%F0%9F%99%88%20%20%23snoopy%20%23music%20%23foryou%20-3509319.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <p class="song-note">Para que recuerdes que hay un lugar muy especial para ti en mi corazón. ✨</p>
+    </div>
+  </section>
+
   <section class="panel">
     <h2>Un mensajito para ti 🌷</h2>
     <div class="letter">
