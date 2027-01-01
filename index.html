@@ -72,6 +72,15 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
 .song-video video{display:block;width:100%;max-height:390px;object-fit:contain;border:3px solid #fff;border-radius:18px;background:#160b25;box-shadow:0 8px 22px #7d3b6240}
 .song-video .song-note{font:13px/1.6 Arial,sans-serif;color:#80506b;margin:14px 4px 2px}
 
+
+.reina-video{display:none;max-width:640px;margin:30px auto;padding:5px;border-radius:30px;background:linear-gradient(135deg,#f7d78a,#e88ab6 42%,#9b78c9 75%,#f7d78a);box-shadow:0 0 30px #e88ab688,0 16px 42px #0006}
+.reina-video-inner{padding:22px 18px 18px;border:1px solid #ffffff99;border-radius:25px;background:radial-gradient(circle at top,#fff1d9,#f9dce9 55%,#e9def9);color:#542747}
+.reina-video .reina-kicker{margin:0 0 8px;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#93627b}
+.reina-video h2{margin:0;color:#783d68;font-size:clamp(1.55rem,5vw,2.2rem);text-shadow:0 2px 0 #fff}
+.reina-video .reina-script{margin:12px 0 18px;color:#bd568e;font:clamp(2rem,7vw,3.2rem) 'Brush Script MT','Segoe Script',cursive;text-shadow:0 2px 8px #fff}
+.reina-video video{display:block;width:100%;max-height:390px;object-fit:contain;border:3px solid #fff;border-radius:18px;background:#160b25;box-shadow:0 8px 22px #7d3b6240}
+.reina-video .reina-note{margin:14px 4px 2px;color:#80506b;font:13px/1.6 Arial,sans-serif}
+
 </style>
 </head>
 <body>
@@ -123,6 +132,20 @@ footer{font:12px Arial,sans-serif;color:#d9b8ca;margin-top:36px}
     </div>
   </section>
 
+
+  <section class="reina-video" id="reinaVideoBox" aria-label="Video Reina Pepiada para Alanís" style="display:none">
+    <div class="reina-video-inner">
+      <p class="reina-kicker">Un estreno especial de medianoche ✨</p>
+      <h2>Para la reina de mi playlist 👑</h2>
+      <p class="reina-script">Esta canción es para ti, Alanís ♡</p>
+      <video id="reinaVideo" controls autoplay muted playsinline preload="auto">
+        <source src="https://raw.githubusercontent.com/Jhorwan/feliz-ano-nuevo-alanis/main/aiodownloader--Reina%20Pepiada%20-%20alvaro%20diaz%20%23dedicar%20%23song%20%23cancion%20%23lyrics%20%23reinapepiada%20-1932631.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <p class="reina-note">Que el nuevo año empiece con música, sonrisas y un detalle pensado para ti. 💗</p>
+    </div>
+  </section>
+
   <section class="panel">
     <h2>Un mensajito para ti 🌷</h2>
     <div class="letter">
@@ -166,6 +189,9 @@ function tick(){
   document.getElementById('newYearVideo').play().catch(()=>{});
  }
  if(diff<=0){
+  const reinaBox=document.getElementById('reinaVideoBox');
+  reinaBox.style.display='block';
+  document.getElementById('reinaVideo').play().catch(()=>{});
   const midnightBox=document.getElementById('midnightVideoBox');
   midnightBox.style.display='block';
   document.getElementById('midnightVideo').play().catch(()=>{});
